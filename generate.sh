@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$1"
 # Go libraries served as sukramj.dev/<repo> (go-import → github.com/SukramJ/<repo>).
-MODS=(go-mqtt go-modbus go-hamapping go-hamqtt go-ha-catalog go-openccu-data godevccu)
+MODS=(go-mqtt go-hmrpc go-modbus go-hamapping go-hamqtt go-ha-catalog go-openccu-data godevccu)
 tag() { echo "<meta name=\"go-import\" content=\"sukramj.dev/$1 git https://github.com/SukramJ/$1\">"; }
 head_() { cat <<HTML
 <!doctype html>
@@ -34,6 +34,7 @@ item() { d=""; [ -n "${3:-}" ] && d=" · <a href=\"/$3/\">docs</a>"; echo "<li><
   item aiohomematic "async Python library for Homematic(IP) via OpenCCU, CCU3, CUxD and CCU-Jack" aiohomematic
   item homematicip_local "Home Assistant integration for Homematic(IP)"
   item openccu-loom "Go daemon bridging Homematic to MQTT, REST, MCP and Matter" openccu-loom
+  item go-hmrpc "Homematic RPC interfaces in pure Go: XML-RPC, BIN-RPC, JSON-RPC, callbacks, openccu-lite"
   item godevccu "virtual CCU for testing"
   echo '</ul><h2>MQTT bridges</h2><ul>'
   item go-daikin2mqtt "Daikin ONECTA"
